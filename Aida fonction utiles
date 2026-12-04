@@ -169,6 +169,21 @@ int demander_choix_utilisateur(ChoixAffichage *choix) {
 }
 
 
+int nb_diezes(double pct) {
+    int n = (int)(pct / 5.0);
+    if (pct > 0.0 && n == 0) {
+        n = 1;
+    }
+    if (n > MAX_BARRE) {
+        n = MAX_BARRE;
+    }
+    return n;
+}
+
+
+
+
+
 
 
 
