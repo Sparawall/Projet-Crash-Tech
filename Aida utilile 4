@@ -1,0 +1,339 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_AGE 150
+#define MAX_BARRE 12
+#define TAILLE_LIGNE 2048
+#define FICHIER_CSV_TEST "accidents_test.csv"
+
+typedef struct NoeudAge {
+    int age;
+    int total;
+    int types[4];        /* 1 = Conducteur, 2 = Passager, 3 = Pieton */
+    int genres[3];       /* 1 = Homme, 2 = Femme, 0 = Autre/Non releve */
+    int croise[4][3];    /* croise[type][genre] */
+    struct NoeudAge *suivant;
+} NoeudAge;
+
+typedef struct ListeAges {
+    NoeudAge *tete;
+    NoeudAge *par_age[MAX_AGE];
+} ListeAges;
+
+void initialiser_liste(ListeAges *liste) {
+    if (liste == NULL) {
+        return;
+    }
+    liste->tete = NULL;
+    for (int i = 0; i < MAX_AGE; i++) {
+        liste->par_age[i] = NULL;
+    }
+}
+
+NoeudAge *creer_noeud(int age) {
+    NoeudAge *n = malloc(sizeof(NoeudAge));
+    if (n == NULL) {
+        return NULL;
+    }
+    n->age = age;
+    n->total = 0;
+    n->suivant = NULL;
+    for (int t = 0; t < 4; t++) {
+        n->types[t] = 0;
+        for (int g = 0; g < 3; g++) {
+            n->croise[t][g] = 0;
+        }
+    }
+    for (int g = 0; g < 3; g++) {
+        n->genres[g] = 0;
+    }
+    return n;
+}
+
+int idx_genre(int genre_csv) {
+    if (genre_csv == 1 || genre_csv == 2) {
+        return genre_csv;
+    }
+    return 0;
+}
+
+int ajouter_victime(ListeAges *liste, int age, int type, int genre_csv) {
+    if (liste == NULL || age < 0 || age >= MAX_AGE || type < 1 || type > 3) {
+        return 0;
+    }
+    int g = idx_genre(genre_csv);
+    NoeudAge *n = liste->par_age[age];
+
+    if (n == NULL) {
+        n = creer_noeud(age);
+        if (n == NULL) {
+            return 0;
+        }
+        n->suivant = liste->tete;
+        liste->tete = n;
+        liste->par_age[age] = n;
+    }
+
+    n->total++;
+    n->types[type]++;
+    n->genres[g]++;
+    n->croise[type][g]++;
+    return 1;
+}
+
+void liberer_liste(ListeAges *liste) {
+    if (liste == NULL) {
+        return;
+    }
+    NoeudAge *courant = liste->tete;
+    while (courant != NULL) {
+        NoeudAge *suivant = courant->suivant;
+        free(courant);
+        courant = suivant;
+    }
+    liste->tete = NULL;
+    for (int i = 0; i < MAX_AGE; i++) {
+        liste->par_age[i] = NULL;
+    }
+}
+
+/* Genere un petit fichier CSV d'exemple pour tester directement le lecteur CSV */
+int creer_csv_exemple(const char *nom_fichier) {
+    FILE *f = fopen(nom_fichier, "w");
+    if (f == NULL) {
+        printf("Erreur : impossible de creer '%s'.\n", nom_fichier);
+        return 0;
+    }
+
+    /* year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose */
+    fprintf(f, "year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose\n");
+    fprintf(f, "2020;000000001;A01;1;1;4;1;1999;1\n"); /* 21 ans, conducteur, homme */
+    fprintf(f, "2020;000000001;A01;2;2;1;2;2001;0\n"); /* 19 ans, passager, femme */
+    fprintf(f, "2020;000000002;B02;1;1;3;1;1986;3\n"); /* 34 ans, conducteur, homme */
+    fprintf(f, "2020;000000002;B02;1;1;3;2;1986;3\n"); /* 34 ans, conducteur, femme */
+    fprintf(f, "2020;000000003;C03;3;3;4;2;1975;0\n"); /* 45 ans, pieton, femme */
+    fprintf(f, "2020;000000004;D04;3;3;4;1;1952;0\n"); /* 68 ans, pieton, homme */
+
+    fclose(f);
+    printf("Fichier CSV de test cree : '%s'\n", nom_fichier);
+    return 1;
+}
+
+int extraire_infos_csv(char *ligne, int *out_age, int *out_type, int *out_genre) {
+    char *cols[9] = { NULL };
+    int nb_cols = 0;
+    char *courant = ligne;
+
+    while (nb_cols < 9) {
+        cols[nb_cols++] = courant;
+        char *point_virgule = strchr(courant, ';');
+        if (point_virgule == NULL) {
+            break;
+        }
+        *point_virgule = '\0';
+        courant = point_virgule + 1;
+    }
+
+    if (nb_cols < 8 || cols[0] == NULL || cols[4] == NULL || cols[6] == NULL || cols[7] == NULL) {
+        return 0;
+    }
+
+    if (strncmp(cols[0], "year", 4) == 0) {
+        return 0;
+    }
+
+    int year = atoi(cols[0]);
+    int user_type = atoi(cols[4]);
+    int gender = atoi(cols[6]);
+    int birth_year = atoi(cols[7]);
+
+    if (year < 2005 || year > 2024 || birth_year <= 1850 || birth_year > year) {
+        return 0;
+    }
+
+    int age = year - birth_year;
+    if (age < 0 || age >= MAX_AGE || user_type < 1 || user_type > 3) {
+        return 0;
+    }
+
+    *out_age = age;
+    *out_type = user_type;
+    *out_genre = gender;
+    return 1;
+}
+
+int charger_csv(const char *nom_fichier, ListeAges *liste) {
+    FILE *f = fopen(nom_fichier, "r");
+    if (f == NULL) {
+        printf("Erreur : impossible d'ouvrir le fichier '%s'.\n", nom_fichier);
+        return 0;
+    }
+
+    char ligne[TAILLE_LIGNE];
+    long long total_lignes = 0;
+    long long valides = 0;
+
+    while (fgets(ligne, sizeof(ligne), f) != NULL) {
+        total_lignes++;
+        ligne[strcspn(ligne, "\r\n")] = '\0';
+        if (ligne[0] == '\0') {
+            continue;
+        }
+
+        int age = 0;
+        int type = 0;
+        int genre = 0;
+        if (extraire_infos_csv(ligne, &age, &type, &genre)) {
+            if (!ajouter_victime(liste, age, type, genre)) {
+                printf("Erreur : echec d'allocation memoire.\n");
+                fclose(f);
+                return 0;
+            }
+            valides++;
+        }
+    }
+
+    fclose(f);
+    printf("CSV lu ('%s') : %lld lignes, %lld personnes prises en compte.\n",
+           nom_fichier, total_lignes, valides);
+    return 1;
+}
+
+long long compter_noeud(NoeudAge *n, int filtre_type, int filtre_genre) {
+    if (n == NULL) {
+        return 0;
+    }
+    if (filtre_type > 0 && filtre_genre > 0) {
+        return n->croise[filtre_type][idx_genre(filtre_genre)];
+    }
+    if (filtre_type > 0) {
+        return n->types[filtre_type];
+    }
+    if (filtre_genre > 0) {
+        return n->genres[idx_genre(filtre_genre)];
+    }
+    return n->total;
+}
+
+void afficher_barre(double pct) {
+    int nb = (int)((pct * MAX_BARRE) / 100.0 + 0.5);
+    if (pct > 0.0 && nb == 0) {
+        nb = 1;
+    }
+    if (nb > MAX_BARRE) {
+        nb = MAX_BARRE;
+    }
+    for (int i = 0; i < nb; i++) {
+        putchar('#');
+    }
+}
+
+void afficher_pyramide(ListeAges *liste, int mode_stats, int filtre_type, int filtre_genre) {
+    long long total_global = 0;
+    for (int age = 0; age < MAX_AGE; age++) {
+        total_global += compter_noeud(liste->par_age[age], filtre_type, filtre_genre);
+    }
+
+    if (total_global == 0) {
+        printf("\nAucune victime ne correspond a ces filtres.\n");
+        return;
+    }
+
+    printf("\n=== PYRAMIDE DES AGES (Total : %lld) ===\n", total_global);
+
+    for (int age = 0; age < MAX_AGE; age++) {
+        NoeudAge *n = liste->par_age[age];
+        if (n == NULL) {
+            continue;
+        }
+
+        if (mode_stats == 2) {
+            long long h = (filtre_genre == 2) ? 0 : compter_noeud(n, filtre_type, 1);
+            long long f = (filtre_genre == 1) ? 0 : compter_noeud(n, filtre_type, 2);
+            if (h == 0 && f == 0) {
+                continue;
+            }
+            double pct_h = (h * 100.0) / (double)total_global;
+            double pct_f = (f * 100.0) / (double)total_global;
+
+            printf("Age %2d | H:%4lld (%4.1f%%) ", age, h, pct_h);
+            afficher_barre(pct_h);
+            printf(" | F:%4lld (%4.1f%%) ", f, pct_f);
+            afficher_barre(pct_f);
+            putchar('\n');
+        } else {
+            long long somme = compter_noeud(n, filtre_type, filtre_genre);
+            if (somme == 0) {
+                continue;
+            }
+            double pct = (somme * 100.0) / (double)total_global;
+            printf("Age %2d | Tot:%4lld (%4.1f%%) [C:%lld Pa:%lld Pi:%lld] ",
+                   age, somme, pct,
+                   (long long)n->types[1], (long long)n->types[2], (long long)n->types[3]);
+            afficher_barre(pct);
+            putchar('\n');
+        }
+    }
+    printf("=========================================\n");
+}
+
+int main(int argc, char *argv[]) {
+    ListeAges liste;
+    initialiser_liste(&liste);
+
+    const char *chemin_csv = FICHIER_CSV_TEST;
+
+    /* Si lance en ligne de commande avec ./crashTech AGE_DATA fichier.csv */
+    if (argc >= 3 && strcmp(argv[1], "AGE_DATA") == 0) {
+        chemin_csv = argv[2];
+    } else {
+        /* Sinon on genere un CSV de test sur place pour tester le lecteur CSV directement */
+        if (!creer_csv_exemple(chemin_csv)) {
+            return 1;
+        }
+    }
+
+    if (!charger_csv(chemin_csv, &liste)) {
+        liberer_liste(&liste);
+        return 1;
+    }
+
+    /* Affichage initial */
+    afficher_pyramide(&liste, 2, 0, 0);
+
+    int continuer = 1;
+    while (continuer) {
+        int mode_stats = 2;
+        int filtre_type = 0;
+        int filtre_genre = 0;
+
+        printf("\nQue voulez-vous voir ?\n");
+        printf("1 -> Statistiques par type d'usager\n");
+        printf("2 -> Pyramide par genre (Hommes / Femmes)\n");
+        printf("Choix : ");
+        if (scanf("%d", &mode_stats) != 1) {
+            break;
+        }
+
+        printf("Filtre type (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
+        if (scanf("%d", &filtre_type) != 1) {
+            break;
+        }
+
+        printf("Filtre genre (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
+        if (scanf("%d", &filtre_genre) != 1) {
+            break;
+        }
+
+        afficher_pyramide(&liste, mode_stats, filtre_type, filtre_genre);
+
+        printf("\nRefaire une recherche ? (1 = Oui, 0 = Quitter) : ");
+        if (scanf("%d", &continuer) != 1) {
+            break;
+        }
+    }
+
+    liberer_liste(&liste);
+    return 0;
+}
