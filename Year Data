@@ -1,0 +1,83 @@
+#include "year_data.h"
+
+
+//Initialise les cases du tableau
+void initialiser_year_data(Year_data tab[], int nb_annees){
+  for(int i=0; i<nb_annees; i++){
+    tab[i].nb_accident = 0;
+    for(int j=0; j<4; j++){
+      tab[i].nb_severite[j] = 0;
+    }
+  }
+}
+
+//Ajoute une victime dans le tableau
+void ajouter_victime_year_data(Year_data tab[], int annee, char *id_accident, int severite){
+  
+  char id_precedent[20] = "";
+  int annee_precedente = 0;
+
+  //Annee hors de 2005..2024 : on ignore
+  if(annee < ANNEE_DEBUT || annee > ANNEE_FIN){
+    return;
+  }
+
+  int i = annee - ANNEE_DEBUT;   //2005 -> case 0, 2006 -> case 1 etc
+
+  //Si l'annee ou le numero d'accident change, c'est un nouvel accident
+  if(annee != annee_precedente || strcmp(id_accident, id_precedent) != 0){
+    tab[i].nb_accident++;
+    annee_precedente = annee;
+    strncpy(id_precedent, id_accident, 19);
+  }
+
+  //severite vaut 1, 2, 3 ou 4 -> case 0, 1, 2 ou 3
+  if(severite >= 1 && severite <= 4){
+    tab[i].nb_severite[severite - 1]++;
+  }
+}
+
+//Affiche les statistiques d'une année choisie
+void afficher_year_data(Year_data *year_stat, int annee){
+  printf("Année %d \n", annee);
+  printf("Accidents : %d\n", year_stat->nb_accident);
+  printf("Indemnes : %d\n", year_stat->nb_severite[0]);
+  printf("Tués : %d\n", year_stat-Sparawall
+Projet-Crash-Tech
+Public
+
+>nb_severite[1]);
+  printf("Blessés graves : %d\n", year_stat->nb_severite[2]);
+  printf("Blessés légers : %d\n", year_stat->nb_severite[3]);
+}
+
+//Menu pour consulter les années
+void menu_year_data(Year_data tab[]){
+  char saisie[100];
+  int annee;
+
+  while(1){
+    printf("Entrez une année (%d - %d) ou '0' pour quitter :\n", ANNEE_DEBUT, ANNEE_FIN);
+
+  //Rendre le programme plus robuste 
+    //fgets lit toute la ligne il renvoie NULL s'il n'y a plus rien a lire
+    if(fgets(saisie, 100, stdin) == NULjL){
+      return;w 
+    }
+
+    //L'utilisateur a tape 0 : on quitte
+    if(strcmp(saisie, "0\n") == 0){
+      printf("Au revoir !\n");
+      return;
+    }
+
+    annee = atoi(saisie);   //transforme le texte en nombre (0 si ce n'est pas un nombre)
+
+    if(annee >= ANNEE_DEBUT && annee <= ANNEE_FIN){
+      afficher_year_data(&tab[annee - ANNEE_DEBUT], annee);
+    }
+    else{
+      printf("Année invalide.\n");
+    }
+  }
+}
