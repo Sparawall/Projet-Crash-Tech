@@ -15,13 +15,13 @@ typedef struct NoeudAge {
     int total;
     int types[4];        /* 1 = Conducteur, 2 = Passager, 3 = Pieton */
     int genres[3];       /* 0 = Autre/Non releve, 1 = Homme, 2 = Femme */
-    int croise[4][3];    /* croise[type][genre] : ex. croise[3][2] = femmes pietonnes */
+    int croise[4][3];    /* croise[type][genre] */
     struct NoeudAge *suivant;
 } NoeudAge;
 
 typedef struct ListeAges {
     NoeudAge *tete;
-    NoeudAge *par_age[MAX_AGE]; /* Acces direct en O(1) via par_age[age] */
+    NoeudAge *par_age[MAX_AGE];
 } ListeAges;
 
 typedef struct ChoixAffichage {
@@ -69,7 +69,6 @@ NoeudAge *creer_noeud_age(int age) {
     return n;
 }
 
-/* CSV : 1 = masculin -> 1, 2 = feminin -> 2, autre/non releve -> 0 */
 int normaliser_genre(int genre_csv) {
     if (genre_csv == 1) {
         return 1;
@@ -87,7 +86,6 @@ NoeudAge *chercher_age(ListeAges *liste, int age) {
     return liste->par_age[age];
 }
 
-/* Insertion non triee en tete de liste en O(1) + enregistrement dans par_age[age] */
 int ajouter_victime(ListeAges *liste, int age, int type, int genre_csv) {
     if (liste == NULL || age < 0 || age >= MAX_AGE || type < 1 || type > 3) {
         return -1;
@@ -137,7 +135,6 @@ void liberer_liste_ages(ListeAges *liste) {
    CHARGEMENT CSV ET DONNEES DE TEST
    ============================================================ */
 
-/* Format CSV : year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose */
 int parser_ligne_csv(char *ligne, int *out_age, int *out_type, int *out_genre) {
     char *champs[9] = { NULL };
     int col = 0;
@@ -157,7 +154,6 @@ int parser_ligne_csv(char *ligne, int *out_age, int *out_type, int *out_genre) {
         return 0;
     }
 
-    /* Ignore la ligne d'en-tete */
     if (strncmp(champs[0], "year", 4) == 0) {
         return 0;
     }
@@ -440,7 +436,6 @@ void afficher_pyramide_ages(ListeAges *liste, ChoixAffichage choix) {
         printf("--------------------------------------------------------------------------------\n");
     }
 
-    /* Parcours des ages dans l'ordre croissant grace au tableau par_age */
     for (int age = 0; age < MAX_AGE; age++) {
         NoeudAge *n = liste->par_age[age];
         if (n == NULL) {
