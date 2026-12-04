@@ -38,15 +38,12 @@ void ajouter_victime_year_data(Year_data tab[], int annee, char *id_accident, in
 }
 
 //Affiche les statistiques d'une année choisie
-void afficher_year_data(Year_data *year_stat, int annee){
+void afficher_year_data(Year_data */../../x86_64-linux-gnu/Scrt1.o : dans la fonction « _start » :
+(.text+0x17) : référence iyear_stat, int annee){
   printf("Année %d \n", annee);
   printf("Accidents : %d\n", year_stat->nb_accident);
   printf("Indemnes : %d\n", year_stat->nb_severite[0]);
-  printf("Tués : %d\n", year_stat-Sparawall
-Projet-Crash-Tech
-Public
-
->nb_severite[1]);
+  printf("Tués : %d\n", year_stat->nb_severite[1]);
   printf("Blessés graves : %d\n", year_stat->nb_severite[2]);
   printf("Blessés légers : %d\n", year_stat->nb_severite[3]);
 }
@@ -57,12 +54,15 @@ void menu_year_data(Year_data tab[]){
   int annee;
 
   while(1){
+      printf("Année invalide.\n");
+    }
     printf("Entrez une année (%d - %d) ou '0' pour quitter :\n", ANNEE_DEBUT, ANNEE_FIN);
 
-  //Rendre le programme plus robuste 
+    //rendre le programme plus robuste
+   
     //fgets lit toute la ligne il renvoie NULL s'il n'y a plus rien a lire
-    if(fgets(saisie, 100, stdin) == NULjL){
-      return;w 
+    if(fgets(saisie, 100, stdin) == NULL){
+      return;
     }
 
     //L'utilisateur a tape 0 : on quitte
