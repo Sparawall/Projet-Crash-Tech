@@ -81,3 +81,30 @@ void menu_year_data(Year_data tab[]){
     }
   }
 }
+
+
+//test_main.c : petit test du fichier year_data.c
+
+#include "year_data.h"
+
+int main(){
+  Year_data tab[NB_ANNEES];
+
+  initialiser_year_data(tab, NB_ANNEES);
+
+  //2005 : 2 accidents, 4 victimes
+  ajouter_victime_year_data(tab, 2005, "00000001", 1);   //indemne
+  ajouter_victime_year_data(tab, 2005, "00000001", 3);   //blesse grave
+  ajouter_victime_year_data(tab, 2005, "00000002", 2);   //tue
+  ajouter_victime_year_data(tab, 2005, "00000002", 4);   //blesse leger
+
+  //2010 : 1 accident, 1 victime
+  ajouter_victime_year_data(tab, 2010, "00000001", 2);   //tue
+
+  printf("Attendu : 2005 -> 2 accidents (1 indemne, 1 tue, 1 grave, 1 leger)\n");
+  printf("          2010 -> 1 accident (1 tue)\n");
+
+  menu_year_data(tab);
+
+  return 0;
+}
