@@ -7,7 +7,7 @@
 #define AGE_MAX 150
 #define MAX_DIEZES 20
 #define PAS_POURCENTAGE 0.5
-#define CSV_TEST "test_accidents.csv"
+#define CSV_TEST "test_accidents.csv" // CSV TEST 
 
 typedef struct {
     FILE *fichier;
@@ -15,7 +15,7 @@ typedef struct {
     int nb_colone;
     char **noms_colone;
     int *cellules;
-} CSV;
+} CSV; // fonction luca 
 
 typedef struct NoeudAge {
     int age;
@@ -37,7 +37,7 @@ typedef struct FiltresAge {
     int filtre_genre;
 } FiltresAge;
 
-CSV *initCSV(FILE *fichier, int nb_colone) {
+CSV *initCSV(FILE *fichier, int nb_colone) { // CSV LUCAS 
     CSV *csv = (CSV *)malloc(sizeof(CSV));
     if (csv == NULL) {
         printf("ERREUR D'ALLOCATION!!\n");
@@ -182,7 +182,7 @@ int csvFerme(CSV *fichier_csv) {
     return retour;
 }
 
-int creer_csv_test(const char *nom) {
+int creer_csv_test(const char *nom) { // CSV PROVISOIRE CAR PAS D'ACCES AU TERMINAL
     FILE *f = fopen(nom, "w");
     if (f == NULL) {
         printf("Erreur : impossible de creer '%s'\n", nom);
