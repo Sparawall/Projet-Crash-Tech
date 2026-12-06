@@ -1,3 +1,5 @@
+//year_data.h : statistiques des accidents par annee
+
 #ifndef YEAR_DATA_H
 #define YEAR_DATA_H
 
@@ -7,12 +9,13 @@
 
 #define ANNEE_DEBUT 2005
 #define ANNEE_FIN 2024
-#define NB_ANNEES (ANNEE_FIN - ANNEE_DEBUT + 1)   
+#define NB_ANNEES (ANNEE_FIN - ANNEE_DEBUT + 1)
 
-//Statistiques d'une annee (une case du tableau)
+//Une case du tableau = une annee
 typedef struct {
   int nb_accident;
-  int nb_severite[4]; //0 = indemnes, 1 = tues, 2 = blesses graves, 3 = blesses legers
+  int nb_severite[4];     //indemnes, tues, blesses graves, blesses legers
+  char dernier_id[20];    //numero du dernier accident compte
 } Year_data;
 
 void initialiser_year_data(Year_data tab[], int nb_annees);
