@@ -85,7 +85,7 @@ void mainYear_data(char* nom_fichier){
 
   //On lit le csv ligne par ligne jusqu'a la fin
   while(csvLecteurLigne(fichier_csv) != EOF){
-    ligneAint(fichier_csv);   //decoupe la ligne en nombres
+    ligneAint(fichier_csv);   
     ajouter_victime_year_data(tab,
                               fichier_csv->cellules[YEAR],
                               fichier_csv->cellules[COLLISION_ID],
