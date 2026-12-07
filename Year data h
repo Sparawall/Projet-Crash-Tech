@@ -15,7 +15,6 @@
 typedef struct {
   int nb_accident;
   int nb_severite[4];     //indemnes, tues, blesses graves, blesses legers
-  char dernier_id[20];    //numero du dernier accident compte
 } Year_data;
 
 void initialiser_year_data(Year_data tab[], int nb_annees);
