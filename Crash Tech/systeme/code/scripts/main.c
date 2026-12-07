@@ -32,7 +32,7 @@ int main(int argc, char* argv[]){
 			printf("programe de year_data\n");
 		}
 		else if(strcmp(argv[1], "age_data") == 0){
-			printf("programme de age_data\n");
+			mainAge_data(argv[2]);
 		}
 		else if(strcmp(argv[1], "crash_data") == 0){
 			mainCrash_data(argv[2]);
