@@ -5,21 +5,21 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define ANNEE_DEBUT 2005
-#define ANNEE_FIN 2024
+#include "lecteur_csv.h"   //lecture du csv + ANNEE_DEBUT et ANNEE_FIN
+
 #define NB_ANNEES (ANNEE_FIN - ANNEE_DEBUT + 1)
 
 //Une case du tableau = une annee
 typedef struct {
   int nb_accident;
-  int nb_severite[4];     //indemnes, tues, blesses graves, blesses legers
+  int nb_severite[4];   //indemnes, tues, blesses graves, blesses legers
 } Year_data;
 
 void initialiser_year_data(Year_data tab[], int nb_annees);
-void ajouter_victime_year_data(Year_data tab[], int annee, char *id_accident, int severite);
+void ajouter_victime_year_data(Year_data tab[], int annee, int id_accident, int severite);
 void afficher_year_data(Year_data *year_stat, int annee);
 void menu_year_data(Year_data tab[]);
+void mainYear_data(char* nom_fichier);
 
 #endif
