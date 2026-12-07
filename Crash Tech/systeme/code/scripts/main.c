@@ -29,7 +29,7 @@ int main(int argc, char* argv[]){
 	}
 	else if(argc==3){
 		if(strcmp(argv[1], "year_data") == 0){
-			printf("programe de year_data\n");
+			mainYear_data(argv[2]);
 		}
 		else if(strcmp(argv[1], "age_data") == 0){
 			mainAge_data(argv[2]);

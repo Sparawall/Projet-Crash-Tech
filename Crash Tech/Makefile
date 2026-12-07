@@ -37,7 +37,7 @@ OBJ = $(SRC:$(SCRIPTS_DIR)/%.c=$(BUILD_DIR)/%.o)
 
 
 #commande d'origine effectuer par défaut par l'appelle du fichier make
-all: cleanALL $(BUILD_DIR) exec
+all: $(BUILD_DIR) exec
 
 
 
@@ -65,7 +65,7 @@ cleanEXE :
 	$(RM) $(EXE)
 
 #suprime tout
-cleanALL : cleanEXE cleanO
+clean : cleanEXE cleanO
 
 #supprime tout pour recompiler l'intégralité
-re : cleanALL exec
+re : clean exec
