@@ -75,12 +75,20 @@ LigneCSV initLigneCSV(FILE* fichier, int nb_cellule){
 
 CSV* csvOuvreLecture(char* nom){
 	//ACCES_DOSSIER_CSV();
-	FILE* fichier = fopen(nom, "r");
+	char* acces = malloc(sizeof(char) * (strlen(CHEMIN_CSV) + strlen(nom) +1) );
+	if(acces == NULL){
+		printf("ERREUR D'ALLOCATION!!");
+		exit(4);
+	}
+	strcpy(acces, CHEMIN_CSV);
+	strcat(acces, nom);
+	
+	FILE* fichier = fopen(acces, "r");
 	
 	
 	
 	if(fichier == NULL){
-		printf("ATTENTION! le fichier n'existe pas, avez-vous données le bon nom?\n");
+		printf("ATTENTION! le fichier '%s' n'existe pas, avez-vous données le bon nom?\n", nom);
 		exit(1);
 	}
 	CSV* fichier_csv = initCSV(fichier, NB_COLONE);

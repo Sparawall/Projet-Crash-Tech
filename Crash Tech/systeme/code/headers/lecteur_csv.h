@@ -12,15 +12,29 @@
 
 
 
-#define CHEMIN_CSV "../../../donne CSV/"
-#define NB_COLONE 9
+#define CHEMIN_CSV "donne CSV/"
 #define LONGEUR_LIGNE_MAX 83
+#define ANNEE_DEBUT 2005
+#define ANNEE_FIN 2024
 
 
 
 
 
 
+
+enum Categorie{
+	YEAR,
+	COLLISION_ID,
+	VEHICLE_ID,
+	LOCATION,
+	USER_TYPE,
+	SEVERITY,
+	GENDER,
+	BIRTH_YEAR,
+	PURPOSE,
+	NB_COLONE
+};
 
 
 
