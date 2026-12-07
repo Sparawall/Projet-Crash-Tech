@@ -76,7 +76,7 @@ void menu_year_data(Year_data tab[]){
   }
 }
 
-//Mode year_data : lit le csv puis lance le menu (appele depuis main.c)
+//Mode year_data : lit le csv puis lance le menu 
 void mainYear_data(char* nom_fichier){
   Year_data tab[NB_ANNEES];
   initialiser_year_data(tab, NB_ANNEES);
