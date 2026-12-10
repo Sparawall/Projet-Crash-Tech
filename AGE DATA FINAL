@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define LONGEUR_LIGNE_MAX 256
 #define AGE_MAX 150
 #define MAX_DIEZES 20
 #define CSV_TEMPORAIRE "csv_temporaire_age.csv"
