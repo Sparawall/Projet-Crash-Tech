@@ -15,7 +15,7 @@ typedef struct NoeudAge { // structure d'un noeud
     struct NoeudAge *suivant;
 } NoeudAge;
 
-typedef struct ListeAges {
+typedef struct ListeAges { // structure d'une liste d'age 
     NoeudAge *tete;
     NoeudAge *par_age[AGE_MAX];
 } ListeAges;
