@@ -6,7 +6,7 @@
 #define MAX_DIEZES 20
 #define CSV_TEMPORAIRE "csv_temporaire_age.csv"
 
-typedef struct NoeudAge {
+typedef struct NoeudAge { // structure d'un noeud 
     int age;
     int total;
     int types[4];
