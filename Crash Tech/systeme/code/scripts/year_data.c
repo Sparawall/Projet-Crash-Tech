@@ -60,8 +60,7 @@ void menu_year_data(Year_data tab[]){
   int c;
 
   while(1){
-  
-    clrscr();
+
     printf("\n");
     printf(GRAS_BLANC "                             ┌─────────────────────────┐\n" REINIT);
     printf(GRAS_CYAN  "                             ✦    📜 MENU YEAR DATA    ✦\n" REINIT);
