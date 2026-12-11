@@ -1,5 +1,7 @@
 #include "../headers/crash_data.h"
 
+#include "affichage.h"
+
 
 List_Victime* initList_Victime(int type, int gender, int age, int gravite){
 	List_Victime* list = malloc(sizeof(List_Victime));
