@@ -153,6 +153,7 @@ void printChargement(CSV* fichier_csv){
 	if(fichier_csv->position_fichier % (fichier_csv->taille_fichier/max) < 30){
 		int avance = (int)(((unsigned long long)(fichier_csv->position_fichier) * max /(unsigned long long)(fichier_csv->taille_fichier)));
 		effacePrint(1);
+		printf("Chargement ");
 		for(int i = 0; i< avance; i++){
 			if(i == avance-1){
 				if(avance == 20){
