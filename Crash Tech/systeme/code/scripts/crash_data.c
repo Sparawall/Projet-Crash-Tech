@@ -1,14 +1,10 @@
 #include "../headers/crash_data.h"
 
 
-
-
-
-
 List_Victime* initList_Victime(int type, int gender, int age, int gravite){
 	List_Victime* list = malloc(sizeof(List_Victime));
 	if(list == NULL){
-		printf("ERREUR D'ALLOCATION!!");
+		printf(ROUGE "  ❗ Erreur d'allocation  " REINIT);
 		exit(4);
 	}
 	
@@ -42,7 +38,7 @@ List_Victime* freeList_Victime(List_Victime* list){
 List_Vehicule* initList_Vehicule(int vehicule_id, int purpose){
 	List_Vehicule* list = malloc(sizeof(List_Vehicule));
 	if(list == NULL){
-		printf("ERREUR D'ALLOCATION!!");
+		printf(ROUGE "  ❗ Erreur d'allocation  " REINIT);
 		exit(4);
 	}
 	
@@ -76,7 +72,7 @@ List_Vehicule* freeList_Vehicule(List_Vehicule* list){
 AVL_Crash* initAVL_Crash(long long id){
 	AVL_Crash* noeud = malloc(sizeof(AVL_Crash));
 	if(noeud == NULL){
-		printf("ERREUR D'ALLOCATION!!");
+		printf(ROUGE "  ❗ Erreur d'allocation  " REINIT);
 		exit(4);
 	}
 	
@@ -213,7 +209,7 @@ AVL_Crash* rotationGauche(AVL_Crash* avl){
 			
 			return pivot;
 		}else{
-			printf("Impossible, le pivot n'existe pas, code de l'avl eroner");
+			printf(ROUGE "  ❌ Impossible ! Le pivot n'existe pas (Code AVL erronée)  " REINIT);
 		}
 	}
 	return avl;
@@ -235,7 +231,7 @@ AVL_Crash* rotationDroite(AVL_Crash* avl){
 			
 			return pivot;
 		}else{
-			printf("Impossible, le pivot n'existe pas, code de l'avl eroner");
+		        printf(ROUGE "  ❌ Impossible ! Le pivot n'existe pas (Code AVL erronée)  " REINIT);
 		}
 	}
 	return avl;
@@ -331,7 +327,7 @@ void printAVL(AVL_Crash* avl){
 
 void printVehicule(List_Vehicule* list){
 	if(list != NULL){
-		printf("[id:%i, purpose:%i]", list->vehicule_id, list->purpose);
+		printf("[Id:%i, Purpose:%i]", list->vehicule_id, list->purpose);
 		if(list->suivant != NULL){
 			printf("->");
 			printVehicule(list->suivant);
@@ -341,7 +337,7 @@ void printVehicule(List_Vehicule* list){
 
 void printVictime(List_Victime* list){
 	if(list != NULL){
-		printf("[type:%i, genre:%i, age:%i, gravité:%i]", list->type, list->genre, list->age, list->gravite);
+		printf("[Type:%i, Genre:%i, Age:%i, Gravité:%i]", list->type, list->genre, list->age, list->gravite);
 		if(list->suivant != NULL){
 			printf("->");
 			printVictime(list->suivant);
@@ -400,19 +396,28 @@ long long demandeCrashID(){
 	int verif;
 	int annee, id;
 	do{
-		printf("Veuillez sélectionner l'année et l'ID du crash\nPour quitter, écrivez '0' pour l'année\n");
+	
+	clrscr();
+        printf("\n");
+        printf(GRAS_BLANC "                             ┌─────────────────────────┐\n" REINIT);
+        printf(GRAS_CYAN  "                             ✦ 📜 MENU YEAR CRASH DATA ✦\n" REINIT);
+        printf(GRAS_BLANC "                             └─────────────────────────┘\n\n" REINIT);
+    
+		printf(GRAS_CYAN "\n  Entrez une année entre %d et %d et l'ID du crash, ou '0' pour quitter :   👉  "REINIT, ANNEE_DEBUT, ANNEE_FIN);
+		
 		verif = scanf("%i %i", &annee, &id );
 		if(verif != 2){
-			printf("ERREUR, veuillez respecter le format demandé.");
+		        printf(ROUGE "  ❓ Choix invalide. Veuillez respecter le format demandé :   👉  " REINIT);
 		}else{
 			if(annee == 0){
 				return 0;
 			}
 			if(annee<ANNEE_DEBUT || ANNEE_FIN<annee){
-				printf("ERREUR, veuillez indiqué une année comprise entre %i et %i\n ou donnée l'année 0 pour quitter.\n", ANNEE_DEBUT, ANNEE_FIN);
+				printf(ROUGE "  ❓ Choix invalide. Veuillez entrer un nombre entre %d et %d :  👉  " REINIT, ANNEE_DEBUT, ANNEE_FIN);
 			}
 			if(id<0 || 99999999<id){
-				printf("ERREUR, veuillez indiqué un identifiant supérieur ou égale a 0 et inférieur à 99999999\n");
+			        printf(ROUGE "  ❓ Choix invalide. Veuillez entrer un identifiant compris entre 0 et 99999999 :  👉  " REINIT);
+				
 			}
 		}
 		
@@ -435,7 +440,13 @@ AVL_Crash* rechercheAVL_Crash(AVL_Crash* avl, long long id){
 
 
 void afficheCrash(long long id, AVL_Crash* avl){
-	printf("=========================|Identifiant du Crash: %lld|=========================\n", id);
+
+    printf(GRAS_BLANC  "                             ┌────────────────────────────────────┐\n" REINIT);
+    printf(GRAS_MAGENTA"                             ✦ 🚗 IDENTIFIANT DU CRASH : %lld ✦\n" REINIT, id);
+    printf(GRAS_BLANC  "                             └────────────────────────────────────┘\n\n" REINIT);
+
+    printf(GRAS_MAGENTA"\n                              ✦ ─────────────────────────── ✦\n\n"REINIT);
+
 		
 	if(avl != NULL){
 		int collision_id = id%100000000;
@@ -444,35 +455,37 @@ void afficheCrash(long long id, AVL_Crash* avl){
 		List_Victime* victimes = NULL;
 		int num_victime;
 		
-		printf("\t¤Année: %i\n", annee);
-		printf("\t¤ID de collision: %i\n", collision_id);
-		printf("\n\tNombre de vehicule accidenté: %i\n", nombreVehicule(avl->vehicules));
-		printf("\n\tNombre de victime total: %i\n", nombreVictimeTotal(avl->vehicules));
-		
-		printf("\n\tListe des véhicule et des victimes qui leur sont associé\n");
+
+    printf(           "                                   📅 Année : %i\n", annee);
+    printf(           "                                   🫯 ID de collision : %i\n", collision_id);
+    printf(           "                                   🚙 Nombre de véhicule accidenté : %i\n", nombreVehicule(avl->vehicules));
+    printf(           "                                   🚘 Nombre de victime total : %i\n", nombreVictimeTotal(avl->vehicules));
+
+    printf(           "                                 \n🛣️ Liste des véhicules et des victimes qui leur sont associées\n");
+    
 		while(vehicules != NULL){
-			printf("\t\t|Véhicule %i\n\t\t|Type de trajet: ", vehicules->vehicule_id);
+			printf("\t\t| 🚗 Véhicule %i\n\t\t| 🛤️ Type de trajet : ", vehicules->vehicule_id);
 			switch (vehicules->purpose){
 				case -1:case 0:
-					printf("non renseigné\n");
+					printf("❌ Non renseigné\n");
 					break;
 				case 1:
-					printf("Domicile-travail\n");
+					printf("📚 Domicile-Travail\n");
 					break;
 				case 2:
-					printf("Domicile-ecole\n");
+					printf("🏫 Domicile-École\n");
 					break;
 				case 3:
-					printf("Courses\n");
+					printf("🛍️ Courses\n");
 					break;
 				case 4:
-					printf("Déplacement proffessionnel\n");
+					printf("👔 Déplacement professionnel\n");
 					break;
 				case 5:
-					printf("loisirs\n");
+					printf("🎡 Loisirs\n");
 					break;
 				default:
-					printf("autres\n");
+					printf("❓ Autres\n");
 					break;
 			}
 			victimes = vehicules->victimes;
@@ -482,39 +495,39 @@ void afficheCrash(long long id, AVL_Crash* avl){
 				printf("\t\t\t-Victime %i: ", num_victime);
 				switch (victimes->type){
 					case 1:
-						printf("conducteur, ");
+						printf("🚍 Conducteur, ");
 						break;
 					case 2:
-						printf("passager, ");
+						printf("👫 Passager, ");
 						break;
 					case 3:
-						printf("pieton, ");
+						printf("🚶 Piéton, ");
 						break;
 				}
 				switch (victimes->genre){
 					case 1:
-						printf("homme, ");
+						printf("🙍‍♂️ Homme, ");
 						break;
 					case 2:
-						printf("femme, ");
+						printf("🙍‍♀️ Femme, ");
 						break;
 					default:
-						printf("genre autre, ");
+						printf("❓ Autre, ");
 						break;
 				}
 				printf("%i ans, ", victimes->age);
 				switch (victimes->gravite){
 					case 1:
-						printf("indemne\n");
+						printf("✅ Indemnes\n");
 						break;
 					case 2:
-						printf("tué\n");
+						printf("⚰️ Tués\n");
 						break;
 					case 3:
-						printf("blessé grave\n");
+						printf("🩸 Blessés graves\n");
 						break;
 					case 4:
-						printf("blessé léger\n");
+						printf("🩹 Blessés légers\n");
 						break;
 				}
 				victimes = victimes->suivant;
@@ -524,11 +537,10 @@ void afficheCrash(long long id, AVL_Crash* avl){
 		}
 		
 	}else{
-		printf("Aucun crash ne porte cette identifiant.\n");
-		
+		printf(ROUGE "  ❓ Aucun crash ne porte cette identifiant  \n" REINIT);
 	}
 	
-	printf("======================================================================================\n");
+	printf(GRAS_MAGENTA"\n                              ✦ ─────────────────────────── ✦\n\n"REINIT);
 }
 
 
