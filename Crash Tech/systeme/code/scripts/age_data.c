@@ -227,10 +227,10 @@ void afficher_bloc_homme(long long nb, double pct, double k_h) {
     int d = pourcentage_vers_diezes_k(pct, k_h);
     int espaces = MAX_DIEZES - d;
 
-    for (int i = 0; i < espaces; i++) {
+      for (int i = 0; i < d; i++) {
         putchar('#');
     }
-    for (int i = 0; i < d; i++) {
+for (int i = 0; i < espaces; i++) {
         putchar(' ');
     }
     printf(" %5.1f%% (%4lld)", pct, nb);
