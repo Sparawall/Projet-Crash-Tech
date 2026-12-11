@@ -441,11 +441,11 @@ AVL_Crash* rechercheAVL_Crash(AVL_Crash* avl, long long id){
 
 void afficheCrash(long long id, AVL_Crash* avl){
 
-    printf(GRAS_BLANC  "                             ┌────────────────────────────────────┐\n" REINIT);
+    printf(GRAS_BLANC  "                             ┌────────────────────────────────────────┐\n" REINIT);
     printf(GRAS_MAGENTA"                             ✦ 🚗 IDENTIFIANT DU CRASH : %lld ✦\n" REINIT, id);
-    printf(GRAS_BLANC  "                             └────────────────────────────────────┘\n\n" REINIT);
+    printf(GRAS_BLANC  "                             └────────────────────────────────────────┘\n\n" REINIT);
 
-    printf(GRAS_MAGENTA"\n                              ✦ ─────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_MAGENTA"\n                                  ✦ ─────────────────────────── ✦\n\n"REINIT);
 
 		
 	if(avl != NULL){
@@ -457,7 +457,7 @@ void afficheCrash(long long id, AVL_Crash* avl){
 		
 
     printf(           "                                   📅 Année : %i\n", annee);
-    printf(           "                                   🫯 ID de collision : %i\n", collision_id);
+    printf(           "                                   ⚡ ID de collision : %i\n", collision_id);
     printf(           "                                   🚙 Nombre de véhicule accidenté : %i\n", nombreVehicule(avl->vehicules));
     printf(           "                                   🚘 Nombre de victime total : %i\n", nombreVictimeTotal(avl->vehicules));
 
@@ -540,7 +540,7 @@ void afficheCrash(long long id, AVL_Crash* avl){
 		printf(ROUGE "  ❓ Aucun crash ne porte cette identifiant  \n" REINIT);
 	}
 	
-	printf(GRAS_MAGENTA"\n                              ✦ ─────────────────────────── ✦\n\n"REINIT);
+	printf(GRAS_MAGENTA"\n                                  ✦ ─────────────────────────── ✦\n\n"REINIT);
 }
 
 
