@@ -461,10 +461,10 @@ void afficheCrash(long long id, AVL_Crash* avl){
     printf(           "                                   🚙 Nombre de véhicule accidenté : %i\n", nombreVehicule(avl->vehicules));
     printf(           "                                   🚘 Nombre de victime total : %i\n", nombreVictimeTotal(avl->vehicules));
 
-    printf(           "                                 \n🛣️ Liste des véhicules et des victimes qui leur sont associées\n");
+    printf(           "\n                         🛣️ Liste des véhicules et des victimes qui leur sont associées :\n\n");
     
 		while(vehicules != NULL){
-			printf("\t\t| 🚗 Véhicule %i\n\t\t| 🛤️ Type de trajet : ", vehicules->vehicule_id);
+			printf("\t\t\t| 🚗 Véhicule %i\n\t\t\t|  Type de trajet : ", vehicules->vehicule_id);
 			switch (vehicules->purpose){
 				case -1:case 0:
 					printf("❌ Non renseigné\n");
@@ -495,21 +495,21 @@ void afficheCrash(long long id, AVL_Crash* avl){
 				printf("\t\t\t-Victime %i: ", num_victime);
 				switch (victimes->type){
 					case 1:
-						printf("🚍 Conducteur, ");
+						printf("🚍 Conducteur ");
 						break;
 					case 2:
-						printf("👫 Passager, ");
+						printf("👫 Passager ");
 						break;
 					case 3:
-						printf("🚶 Piéton, ");
+						printf("🚶 Piéton ");
 						break;
 				}
 				switch (victimes->genre){
 					case 1:
-						printf("🙍‍♂️ Homme, ");
+						printf("(Homme), ");
 						break;
 					case 2:
-						printf("🙍‍♀️ Femme, ");
+						printf("(Femme), ");
 						break;
 					default:
 						printf("❓ Autre, ");
