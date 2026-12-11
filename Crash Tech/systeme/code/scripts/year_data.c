@@ -2,6 +2,8 @@
 
 #include "../headers/year_data.h"
 
+#include "affichage.h"
+
 
 //Met toutes les cases du tableau a zero
 void initialiser_year_data(Year_data tab[], int nb_annees){
@@ -37,12 +39,20 @@ void ajouter_victime_year_data(Year_data tab[], int annee, int id_accident, int 
 
 //Affiche les statistiques d'une annee
 void afficher_year_data(Year_data *year_stat, int annee){
-  printf("\n----- Année %d -----\n", annee);
-  printf("Accidents : %d\n", year_stat->nb_accident);
-  printf("Indemnes : %d\n", year_stat->nb_severite[0]);
-  printf("Tués : %d\n", year_stat->nb_severite[1]);
-  printf("Blessés graves : %d\n", year_stat->nb_severite[2]);
-  printf("Blessés légers : %d\n", year_stat->nb_severite[3]);
+
+    clrscr();
+    printf("\n");
+    printf(GRAS_BLANC  "                             ┌─────────────────────────┐\n" REINIT);
+    printf(GRAS_MAGENTA"                             ✦     🚗  ANNÉE %d      ✦\n" REINIT, annee);
+    printf(GRAS_BLANC  "                             └─────────────────────────┘\n\n" REINIT);
+
+    printf(GRAS_MAGENTA"\n                           ✦ ─────────────────────────── ✦\n\n"REINIT);
+    printf(           "                                  💥 Accidents : %d\n", year_stat->nb_accident);
+    printf(           "                                  ✅ Indemnes : %d\n", year_stat->nb_severite[0]);
+    printf(           "                                  ⚰️ Tués : %d\n", year_stat->nb_severite[1]);
+    printf(           "                                  🩸 Blessés graves : %d\n", year_stat->nb_severite[2]);
+    printf(           "                                  🩹 Blessés légers : %d\n", year_stat->nb_severite[3]);
+    printf(GRAS_MAGENTA"                           ✦ ─────────────────────────── ✦\n\n"REINIT);
 }
 
 //Menu pour consulter les annees
@@ -51,21 +61,29 @@ void menu_year_data(Year_data tab[]){
   int c;
 
   while(1){
-    printf("\nEntrez une année (%d - %d) ou '0' pour quitter :\n", ANNEE_DEBUT, ANNEE_FIN);
+  
+    clrscr();
+    printf("\n");
+    printf(GRAS_BLANC "                             ┌─────────────────────────┐\n" REINIT);
+    printf(GRAS_CYAN  "                             ✦    📜 MENU YEAR DATA    ✦\n" REINIT);
+    printf(GRAS_BLANC "                             └─────────────────────────┘\n\n" REINIT);
+  
+    printf(GRAS_CYAN "\n  Entrez une année entre %d et %d ou '0' pour quitter :   👉  "REINIT, ANNEE_DEBUT, ANNEE_FIN);
+
 
     //scanf renvoie 1 si on a tape un nombre
     if(scanf("%d", &annee) != 1){
-      printf("Saisie invalide : tapez un nombre.\n");
+       printf(ROUGE "  ❓ Choix invalide. Veuillez entrer un nombre entre %d et %d :  👉  " REINIT, ANNEE_DEBUT, ANNEE_FIN);
     }
     else if(annee == 0){
-      printf("Au revoir !\n");
+      printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
       return;
     }
     else if(annee >= ANNEE_DEBUT && annee <= ANNEE_FIN){
       afficher_year_data(&tab[annee - ANNEE_DEBUT], annee);
     }
     else{
-      printf("Année invalide : tapez une année entre %d et %d.\n", ANNEE_DEBUT, ANNEE_FIN);
+      printf(ROUGE "  ❓ Choix invalide. Veuillez entrer un nombre entre %d et %d :  👉  " REINIT, ANNEE_DEBUT, ANNEE_FIN);
     }
 
     //On vide le reste de la ligne (sinon des lettres bloquent le menu)
@@ -90,8 +108,6 @@ void mainYear_data(char* nom_fichier){
                               fichier_csv->cellules[YEAR],
                               fichier_csv->cellules[COLLISION_ID],
                               fichier_csv->cellules[SEVERITY]);
-							  
-	printChargement(fichier_csv);
   }
 
   csvFerme(fichier_csv);
