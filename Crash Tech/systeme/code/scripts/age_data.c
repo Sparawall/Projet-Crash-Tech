@@ -226,14 +226,15 @@ int pourcentage_vers_diezes_k(double pct, double k) {
 void afficher_bloc_homme(long long nb, double pct, double k_h) {
     int d = pourcentage_vers_diezes_k(pct, k_h);
     int espaces = MAX_DIEZES - d;
-
-      for (int i = 0; i < d; i++) {
-        putchar('#');
-    }
+    
+     printf("(%7lld) %5.1f%%   ", nb ,pct);
 for (int i = 0; i < espaces; i++) {
         putchar(' ');
     }
-    printf(" %5.1f%% (%7lld)", pct, nb);
+ for (int i = 0; i < d; i++) {
+        putchar('#');
+    }
+   
 }
 
 // Affiche le bloc Femmes partant du centre avec '#', espaces et pourcentage
@@ -262,7 +263,7 @@ void afficher_ligne_pyramide(const NoeudAge *noeud, long long total_global, Filt
     double pct_h = (hommes * 100.0) / (double)total_global;
     double pct_f = (femmes * 100.0) / (double)total_global;
 
-    printf("  ");
+   
     afficher_bloc_homme(hommes, pct_h, k_h);
     printf(" || %3d ans || ", noeud->age);
     afficher_bloc_femme(femmes, pct_f, k_f);
@@ -325,10 +326,10 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
         printf(" PYRAMIDE DES AGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n",
                k_h, max_h, k_f, max_f, total_global);
         printf("========================================================================================\n");
-        printf("             HOMMES (%%)              ||  AGE   ||             FEMMES (%%)             \n");
+        printf("             HOMMES (%%)                 ||   AGE   ||            FEMMES (%%)             \n");
         printf("----------------------------------------------------------------------------------------\n");
     } else {
-        printf(" REPARTITION PAR TYPE | k=%.2f%% (max %.1f%% = %d '#') | Total : %lld\n",
+        printf("REPARTITION PAR TYPE | k=%.2f%% (max %.1f%% = %d '#') | Total : %lld\n",
                k_types, max_types, MAX_DIEZES, total_global);
         printf("========================================================================================\n");
     }
