@@ -233,7 +233,7 @@ void afficher_bloc_homme(long long nb, double pct, double k_h) {
 for (int i = 0; i < espaces; i++) {
         putchar(' ');
     }
-    printf(" %5.1f%% (%4lld)", pct, nb);
+    printf(" %5.1f%% (%7lld)", pct, nb);
 }
 
 // Affiche le bloc Femmes partant du centre avec '#', espaces et pourcentage
@@ -247,7 +247,7 @@ void afficher_bloc_femme(long long nb, double pct, double k_f) {
     for (int i = 0; i < espaces; i++) {
         putchar(' ');
     }
-    printf(" %5.1f%% (%4lld)", pct, nb);
+    printf(" %5.1f%% (%7lld)", pct, nb);
 }
 
 // Affiche une ligne complete de la pyramide (Hommes || Age || Femmes)
@@ -264,7 +264,7 @@ void afficher_ligne_pyramide(const NoeudAge *noeud, long long total_global, Filt
 
     printf("  ");
     afficher_bloc_homme(hommes, pct_h, k_h);
-    printf(" || %2d ans || ", noeud->age);
+    printf(" || %3d ans || ", noeud->age);
     afficher_bloc_femme(femmes, pct_f, k_f);
     putchar('\n');
 }
