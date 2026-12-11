@@ -1,5 +1,5 @@
 #include "../headers/lecteur_csv.h"
-#include <windows.h>
+//#include <windows.h>
 
 
 
@@ -7,8 +7,8 @@
 
 
 CSV* initCSV(FILE* fichier, int nb_colone){
-		SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+	//	SetConsoleOutputCP(CP_UTF8);
+    //SetConsoleCP(CP_UTF8);
 	
 	if(fichier == NULL){
 		return NULL;
