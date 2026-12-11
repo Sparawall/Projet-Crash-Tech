@@ -40,7 +40,6 @@ void ajouter_victime_year_data(Year_data tab[], int annee, int id_accident, int 
 //Affiche les statistiques d'une annee
 void afficher_year_data(Year_data *year_stat, int annee){
 
-    clrscr();
     printf("\n");
     printf(GRAS_BLANC  "                             ┌─────────────────────────┐\n" REINIT);
     printf(GRAS_MAGENTA"                             ✦     🚗  ANNÉE %d      ✦\n" REINIT, annee);
@@ -52,7 +51,7 @@ void afficher_year_data(Year_data *year_stat, int annee){
     printf(           "                                  ⚰️ Tués : %d\n", year_stat->nb_severite[1]);
     printf(           "                                  🩸 Blessés graves : %d\n", year_stat->nb_severite[2]);
     printf(           "                                  🩹 Blessés légers : %d\n", year_stat->nb_severite[3]);
-    printf(GRAS_MAGENTA"                           ✦ ─────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_MAGENTA"\n                           ✦ ─────────────────────────── ✦\n\n"REINIT);
 }
 
 //Menu pour consulter les annees
