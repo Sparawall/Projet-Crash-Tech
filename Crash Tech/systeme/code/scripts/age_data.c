@@ -264,7 +264,7 @@ void afficher_ligne_pyramide(const NoeudAge *noeud, long long total_global, Filt
 
     printf("  ");
     afficher_bloc_homme(hommes, pct_h, k_h);
-    printf(" || %7d ans || ", noeud->age);
+    printf(" || %2d ans || ", noeud->age);
     afficher_bloc_femme(femmes, pct_f, k_f);
     putchar('\n');
 }
