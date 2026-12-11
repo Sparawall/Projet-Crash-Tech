@@ -461,7 +461,7 @@ void afficheCrash(long long id, AVL_Crash* avl){
     printf(           "                                   🚙 Nombre de véhicule accidenté : %i\n", nombreVehicule(avl->vehicules));
     printf(           "                                   🚘 Nombre de victime total : %i\n", nombreVictimeTotal(avl->vehicules));
 
-    printf(           "\n                          Liste des véhicules et des victimes qui leur sont associées :\n\n");
+    printf(MAGENTA    "\n                          Liste des véhicules et des victimes qui leur sont associées :\n\n"REINIT);
     
 		while(vehicules != NULL){
 			printf("\t\t\t|  Véhicule %i\n\t\t\t|  Type de trajet : ", vehicules->vehicule_id);
@@ -492,7 +492,7 @@ void afficheCrash(long long id, AVL_Crash* avl){
 			num_victime = 0;
 			while(victimes != NULL){
 				num_victime++;
-				printf("\t\t\t-Victime %i: ", num_victime);
+				printf("\t\t\t|  Victime %i: ", num_victime);
 				switch (victimes->type){
 					case 1:
 						printf("🚍 Conducteur ");
