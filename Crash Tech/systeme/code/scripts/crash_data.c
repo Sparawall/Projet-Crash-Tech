@@ -506,16 +506,16 @@ void afficheCrash(long long id, AVL_Crash* avl){
 				}
 				switch (victimes->genre){
 					case 1:
-						printf("(Homme), ");
+						printf("(Homme ");
 						break;
 					case 2:
-						printf("(Femme), ");
+						printf("(Femme ");
 						break;
 					default:
 						printf("❓ Autre, ");
 						break;
 				}
-				printf("%i ans, ", victimes->age);
+				printf("%i ans) ", victimes->age);
 				switch (victimes->gravite){
 					case 1:
 						printf("✅ Indemnes\n");
