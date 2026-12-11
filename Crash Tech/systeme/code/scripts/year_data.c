@@ -90,6 +90,8 @@ void mainYear_data(char* nom_fichier){
                               fichier_csv->cellules[YEAR],
                               fichier_csv->cellules[COLLISION_ID],
                               fichier_csv->cellules[SEVERITY]);
+							  
+	printChargement(fichier_csv);
   }
 
   csvFerme(fichier_csv);

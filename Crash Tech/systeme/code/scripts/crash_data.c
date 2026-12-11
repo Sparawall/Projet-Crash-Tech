@@ -388,18 +388,7 @@ void printVictimeFromCrash(AVL_Crash* avl, long long id, int vehicule_id){
 
 
 
-void printChargement(int avance, int total){
-	avance = ((avance*100)/total)/5;
-	int max = 20;
-	printf("\n[");
-	for(int i = 0; i< avance; i++){
-		printf("#");
-	}
-	for(int i = max; avance<i; i--){
-		printf("-");
-	}
-	printf("]\n");
-}
+
 
 
 
@@ -553,15 +542,11 @@ AVL_Crash* genereAVL_Crash(CSV* fichier){
 	int h = 0;
 	
 	
-	int i=0;
 	while(csvLecteurLigne(fichier) != EOF){
 		ligneAint(fichier);//permet d'enregistrer la ligne lu dans un tableau de int
 		avl = ajouteAVL_Crash(avl, &h, (long long)(fichier->cellules[YEAR])*100000000 +(long long)(fichier->cellules[COLLISION_ID]), fichier->cellules);
 		
-		if(i%144368 == 0){
-			printChargement(i, 2887354);
-		}
-		i++;
+		printChargement(fichier);
 	}
 	
 	

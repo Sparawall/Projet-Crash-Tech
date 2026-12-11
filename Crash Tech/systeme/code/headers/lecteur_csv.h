@@ -41,6 +41,8 @@ enum Categorie{
 
 typedef struct{
 	FILE* fichier;
+	long taille_fichier;
+	long position_fichier;
 	char* ligne; //ligne complète récupérer du csv
 	int nb_colone;
 	char** noms_colone;
@@ -68,6 +70,8 @@ int ligneAint(CSV* fichier_csv);
 
 int ligneAstr(CSV* fichier_csv);
 
+
+void printChargement(CSV* fichier_csv);
 
 
 

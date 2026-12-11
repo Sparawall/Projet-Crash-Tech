@@ -1,5 +1,5 @@
 #include "../headers/lecteur_csv.h"
-
+#include <windows.h>
 
 
 
@@ -7,6 +7,13 @@
 
 
 CSV* initCSV(FILE* fichier, int nb_colone){
+		SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+	
+	if(fichier == NULL){
+		return NULL;
+	}
+	
 	CSV* csv = malloc(sizeof(CSV));
 	if(csv == NULL){
 		printf("ERREUR D'ALLOCATION!!");
@@ -36,6 +43,12 @@ CSV* initCSV(FILE* fichier, int nb_colone){
 	
 	csv->fichier = fichier;
 	csv->nb_colone = nb_colone;
+	
+	fseek(fichier, 0, SEEK_END);
+	csv->taille_fichier = ftell(fichier);
+	fseek(fichier, 0, SEEK_SET);
+	
+	csv->position_fichier = 0;
 	
 	
 	return csv;
@@ -125,10 +138,38 @@ int csvFerme(CSV* fichier_csv){
 
 
 
+void effacePrint(int nb_ligne){
+	for(int i = 0; i<nb_ligne; i++){
+		printf("\033[1A");  // Retour au début de la ligne précédente
+		printf("\033[K");// Effacer la ligne
+	}
+}
 
 
 
 
+void printChargement(CSV* fichier_csv){
+	int max = 20;
+	if(fichier_csv->position_fichier % (fichier_csv->taille_fichier/max) < 30){
+		int avance = (int)(((unsigned long long)(fichier_csv->position_fichier) * max /(unsigned long long)(fichier_csv->taille_fichier)));
+		effacePrint(1);
+		for(int i = 0; i< avance; i++){
+			if(i == avance-1){
+				if(avance == 20){
+					printf("\U00002581\U00002735");//explose
+				}else{
+					printf("\U000026DF ");//camion
+				}
+			}else{
+				printf("\U00002581\U00002581");//trainé de neige
+			}
+		}
+		for(int i = max; avance<i; i--){
+			printf("\U000026C7 ");//bonhomme de neige
+		}
+		printf("\U00002302\n");
+	}
+}
 
 
 
@@ -154,6 +195,9 @@ int csvLecteurLigne(CSV* fichier_csv){
 			if(retour == 0){
 				printf("Erreur la ligne lu est erroner\n");
 				exit(1);
+			}
+			if(retour!= EOF){
+				fichier_csv->position_fichier += strlen(fichier_csv->ligne)+1;
 			}
 		}
 		
