@@ -9,6 +9,7 @@
 
 
 int main(int argc, char* argv[]){
+	printf("\n\n");
 	if(argc < 2){
 		printf("Commande non reconue.\n");
 		printf("Après avoir indiqué le nom du programme, veuillez indiqué le nom du mode que vous souhaiter utiliser, ainsi que le nom du csv.\n");
