@@ -461,10 +461,10 @@ void afficheCrash(long long id, AVL_Crash* avl){
     printf(           "                                   🚙 Nombre de véhicule accidenté : %i\n", nombreVehicule(avl->vehicules));
     printf(           "                                   🚘 Nombre de victime total : %i\n", nombreVictimeTotal(avl->vehicules));
 
-    printf(           "\n                         🛣️ Liste des véhicules et des victimes qui leur sont associées :\n\n");
+    printf(           "\n                          Liste des véhicules et des victimes qui leur sont associées :\n\n");
     
 		while(vehicules != NULL){
-			printf("\t\t\t| 🚗 Véhicule %i\n\t\t\t|  Type de trajet : ", vehicules->vehicule_id);
+			printf("\t\t\t|  Véhicule %i\n\t\t\t|  Type de trajet : ", vehicules->vehicule_id);
 			switch (vehicules->purpose){
 				case -1:case 0:
 					printf("❌ Non renseigné\n");
