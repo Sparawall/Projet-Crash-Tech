@@ -228,10 +228,10 @@ void afficher_bloc_homme(long long nb, double pct, double k_h) {
     int espaces = MAX_DIEZES - d;
 
     for (int i = 0; i < espaces; i++) {
-        putchar(' ');
+        putchar('#');
     }
     for (int i = 0; i < d; i++) {
-        putchar('#');
+        putchar(' ');
     }
     printf(" %5.1f%% (%4lld)", pct, nb);
 }
