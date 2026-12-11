@@ -396,8 +396,6 @@ long long demandeCrashID(){
 	int verif;
 	int annee, id;
 	do{
-	
-	clrscr();
         printf("\n");
         printf(GRAS_BLANC "                             ┌─────────────────────────┐\n" REINIT);
         printf(GRAS_CYAN  "                             ✦ 📜 MENU YEAR CRASH DATA ✦\n" REINIT);
