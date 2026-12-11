@@ -1,6 +1,6 @@
 #include "../headers/age_data.h"
 
-//#include <string.h>
+#include "affichage.h"
 
 
 
@@ -19,7 +19,7 @@ void initialiser_liste_ages(ListeAges *liste) {
 NoeudAge *creer_noeud_age(int age) {
     NoeudAge *noeud = (NoeudAge *)malloc(sizeof(NoeudAge));
     if (noeud == NULL) {
-        printf("ERREUR D'ALLOCATION!!\n");
+        printf(ROUGE "  ❗ Erreur d'allocation  " REINIT);
         exit(4);
     }
 
@@ -242,6 +242,7 @@ void afficher_bloc_femme(long long nb, double pct, double k_f) {
     int d = pourcentage_vers_diezes_k(pct, k_f);
     int espaces = MAX_DIEZES - d;
 
+    printf(GRAS_MAGENTA);
     for (int i = 0; i < d; i++) {
         putchar('#');
     }
@@ -249,6 +250,7 @@ void afficher_bloc_femme(long long nb, double pct, double k_f) {
         putchar(' ');
     }
     printf(" %5.1f%% (%7lld)", pct, nb);
+    printf(REINIT);
 }
 
 // Affiche une ligne complete de la pyramide (Hommes || Age || Femmes)
@@ -321,17 +323,18 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
     double max_types = calculer_max_types(liste, filtres, total_global);
     double k_types = (max_types > 0.0) ? (max_types / (double)MAX_DIEZES) : 1.0;
 
-    printf("\n========================================================================================\n");
+ printf(GRAS_MAGENTA"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+
     if (filtres.mode_stats == 2) {
-        printf(" PYRAMIDE DES AGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n",
+        printf(" PYRAMIDE DES ÂGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n",
                k_h, max_h, k_f, max_f, total_global);
-        printf("========================================================================================\n");
+        printf(GRAS_MAGENTA"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
         printf("             HOMMES (%%)                 ||   AGE   ||            FEMMES (%%)             \n");
         printf("----------------------------------------------------------------------------------------\n");
     } else {
         printf("REPARTITION PAR TYPE | k=%.2f%% (max %.1f%% = %d '#') | Total : %lld\n",
                k_types, max_types, MAX_DIEZES, total_global);
-        printf("========================================================================================\n");
+        printf(GRAS_MAGENTA"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
     }
 
     for (int age = 0; age < AGE_MAX; age++) {
@@ -346,7 +349,7 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
         }
     }
 
-    printf("========================================================================================\n");
+    printf(GRAS_MAGENTA"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
 }
 
 // Lit et valide un choix entier compris entre min et max sur l'entree standard
@@ -361,7 +364,7 @@ int lire_choix(const char *message, int min, int max) {
         if (sscanf(buf, " %d", &val) == 1 && val >= min && val <= max) {
             return val;
         }
-        printf("Choix invalide (%d a %d).\n", min, max);
+        printf(ROUGE "  ❓ Choix invalide (%d a %d) \n"REINIT, min, max);
     }
 }
 
@@ -378,25 +381,25 @@ void menu_interactif(ListeAges *liste) {
         printf("\n1 -> Filtrer / changer de mode\n");
         printf("0 -> Quitter\n");
 
-        int action = lire_choix("Choix : ", 0, 1);
+        int action = lire_choix("❓ Choix : ", 0, 1);
         if (action <= 0) {
             break;
         }
 
         FiltresAge filtres;
-        printf("Mode (1 = type d'usager, 2 = pyramide H/F) : ");
+        printf(" 🌐 Mode (1 = Type d'usager, 2 = Pyramide H/F) : ");
         filtres.mode_stats = lire_choix("", 1, 2);
         if (filtres.mode_stats == -1) {
             break;
         }
 
-        printf("Type (0 = tous, 1 = conducteur, 2 = passager, 3 = pieton) : ");
+        printf(" 🚕 Type (0 = Tous, 1 = Conducteur, 2 = Passager, 3 = Piéton) : ");
         filtres.filtre_type = lire_choix("", 0, 3);
         if (filtres.filtre_type == -1) {
             break;
         }
 
-        printf("Genre (0 = tous, 1 = homme, 2 = femme) : ");
+        printf("♂️♀️ Genre (0 = Tous, 1 = Homme, 2 = Femme) : ");
         filtres.filtre_genre = lire_choix("", 0, 2);
         if (filtres.filtre_genre == -1) {
             break;
