@@ -13,5 +13,13 @@
 
 
 
+enum Mode{
+	MODE_AGE_DATA,
+	MODE_CRASH_DATA,
+	MODE_HELP,
+	MODE_YEAR_DATA,
+};
+
+
 
 #endif

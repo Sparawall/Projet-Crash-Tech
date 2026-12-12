@@ -1,7 +1,5 @@
 #include "../headers/age_data.h"
 
-#include "affichage.h"
-
 
 
 // Initialise la liste chainee et le tableau d'acces direct par age a NULL
@@ -119,8 +117,8 @@ void charger_ages_csv(CSV *fichier_csv, ListeAges *liste) {
 
         inserer_victime_age(liste, age, type_usager, genre);
         victimes_ajoutees++;
-		
-		printChargement(fichier_csv);
+
+        printChargement(fichier_csv);
     }
 
     printf("Chargement termine : %lld lignes lues, %lld victimes analysees.\n",
@@ -188,8 +186,12 @@ double calculer_max_types(const ListeAges *liste, FiltresAge filtres, long long 
     }
 
     double max_pct = 0.0;
-    int debut = (filtres.filtre_type == 0) ? 1 : filtres.filtre_type;
-    int fin = (filtres.filtre_type == 0) ? 3 : filtres.filtre_type;
+    int debut = 1;
+    int fin = 3;
+    if (filtres.filtre_type != 0) {
+        debut = filtres.filtre_type;
+        fin = filtres.filtre_type;
+    }
 
     for (int age = 0; age < AGE_MAX; age++) {
         const NoeudAge *noeud = liste->par_age[age];
@@ -226,15 +228,14 @@ int pourcentage_vers_diezes_k(double pct, double k) {
 void afficher_bloc_homme(long long nb, double pct, double k_h) {
     int d = pourcentage_vers_diezes_k(pct, k_h);
     int espaces = MAX_DIEZES - d;
-    
-     printf("(%7lld) %5.1f%%   ", nb ,pct);
-for (int i = 0; i < espaces; i++) {
+
+    printf("(%7lld) %5.1f%%   ", nb, pct);
+    for (int i = 0; i < espaces; i++) {
         putchar(' ');
     }
- for (int i = 0; i < d; i++) {
+    for (int i = 0; i < d; i++) {
         putchar('#');
     }
-   
 }
 
 // Affiche le bloc Femmes partant du centre avec '#', espaces et pourcentage
@@ -255,8 +256,15 @@ void afficher_bloc_femme(long long nb, double pct, double k_f) {
 
 // Affiche une ligne complete de la pyramide (Hommes || Age || Femmes)
 void afficher_ligne_pyramide(const NoeudAge *noeud, long long total_global, FiltresAge filtres, double k_h, double k_f) {
-    long long hommes = (filtres.filtre_genre == 2) ? 0 : compter_noeud(noeud, filtres.filtre_type, 1);
-    long long femmes = (filtres.filtre_genre == 1) ? 0 : compter_noeud(noeud, filtres.filtre_type, 2);
+    long long hommes = 0;
+    if (filtres.filtre_genre != 2) {
+        hommes = compter_noeud(noeud, filtres.filtre_type, 1);
+    }
+
+    long long femmes = 0;
+    if (filtres.filtre_genre != 1) {
+        femmes = compter_noeud(noeud, filtres.filtre_type, 2);
+    }
 
     if (hommes == 0 && femmes == 0) {
         return;
@@ -265,7 +273,6 @@ void afficher_ligne_pyramide(const NoeudAge *noeud, long long total_global, Filt
     double pct_h = (hommes * 100.0) / (double)total_global;
     double pct_f = (femmes * 100.0) / (double)total_global;
 
-   
     afficher_bloc_homme(hommes, pct_h, k_h);
     printf(" || %3d ans || ", noeud->age);
     afficher_bloc_femme(femmes, pct_f, k_f);
@@ -275,8 +282,12 @@ void afficher_ligne_pyramide(const NoeudAge *noeud, long long total_global, Filt
 // Affiche les statistiques d'un age detaillees par type d'usager
 void afficher_ligne_types(const NoeudAge *noeud, long long total_global, FiltresAge filtres, double k) {
     const char *noms[4] = { "", "Conducteur", "Passager", "Pieton" };
-    int debut = (filtres.filtre_type == 0) ? 1 : filtres.filtre_type;
-    int fin = (filtres.filtre_type == 0) ? 3 : filtres.filtre_type;
+    int debut = 1;
+    int fin = 3;
+    if (filtres.filtre_type != 0) {
+        debut = filtres.filtre_type;
+        fin = filtres.filtre_type;
+    }
 
     long long total_age = 0;
     for (int t = debut; t <= fin; t++) {
@@ -317,13 +328,24 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
 
     double max_h = calculer_max_cote_pyramide(liste, filtres, total_global, 1);
     double max_f = calculer_max_cote_pyramide(liste, filtres, total_global, 2);
-    double k_h = (max_h > 0.0) ? (max_h / (double)MAX_DIEZES) : 1.0;
-    double k_f = (max_f > 0.0) ? (max_f / (double)MAX_DIEZES) : 1.0;
+
+    double k_h = 1.0;
+    if (max_h > 0.0) {
+        k_h = max_h / (double)MAX_DIEZES;
+    }
+
+    double k_f = 1.0;
+    if (max_f > 0.0) {
+        k_f = max_f / (double)MAX_DIEZES;
+    }
 
     double max_types = calculer_max_types(liste, filtres, total_global);
-    double k_types = (max_types > 0.0) ? (max_types / (double)MAX_DIEZES) : 1.0;
+    double k_types = 1.0;
+    if (max_types > 0.0) {
+        k_types = max_types / (double)MAX_DIEZES;
+    }
 
- printf(GRAS_MAGENTA"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_MAGENTA"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
 
     if (filtres.mode_stats == 2) {
         printf(" PYRAMIDE DES ÂGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n",
@@ -354,16 +376,15 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
 
 // Lit et valide un choix entier compris entre min et max sur l'entree standard
 int lire_choix(const char *message, int min, int max) {
-    char buf[128];
     int val;
     while (1) {
         printf("%s", message);
-        if (fgets(buf, sizeof(buf), stdin) == NULL) {
-            return -1;
-        }
-        if (sscanf(buf, " %d", &val) == 1 && val >= min && val <= max) {
+		
+        if (scanf("%d", &val) == 1 && val >= min && val <= max) {
+			videBuffer();
             return val;
         }
+		videBuffer();
         printf(ROUGE "  ❓ Choix invalide (%d a %d) \n"REINIT, min, max);
     }
 }

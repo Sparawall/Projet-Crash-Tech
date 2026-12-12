@@ -1,6 +1,29 @@
 #include "../headers/main.h"
+//#include <windows.h> pour les test windows
 
 
+
+
+
+
+
+
+int numeroMode(char* nom_mode){
+	if(strcmp(nom_mode, "AGE_DATA")){
+		return MODE_AGE_DATA;
+	}else 
+	if(strcmp(nom_mode, "CRASH_DATA")){
+		return MODE_CRASH_DATA;
+	}else
+	if(strcmp(nom_mode, "HELP")){
+		return MODE_HELP;
+	}else
+	if(strcmp(nom_mode, "YEAR_DATA")){
+		return MODE_YEAR_DATA;
+	}
+	
+	return -1;
+}
 
 
 
@@ -9,6 +32,14 @@
 
 
 int main(int argc, char* argv[]){
+	//SetConsoleOutputCP(CP_UTF8); pour les test windows
+    //SetConsoleCP(CP_UTF8); pour les test windows
+	
+	
+	
+	int mode;
+	mode = numeroMode(argv[1]);
+	
 	printf("\n\n");
 	if(argc < 2){
 		printf("Commande non reconue.\n");
