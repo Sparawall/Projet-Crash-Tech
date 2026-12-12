@@ -1,24 +1,78 @@
 #include "../headers/main.h"
-//#include <windows.h> pour les test windows
 
 
 
+
+
+
+
+
+void apelleMode0P(int mode){
+	switch (mode){
+		case -1:
+			printNR();
+			break;
+			
+			
+		case MODE_HELP:
+			mainHelp();
+			break;
+			
+			
+		default:// mode existant mais paramètre manquant
+			printf(GRAS_ROUGE"Utilisation de commande incorrecte.\n"REINIT);
+			printf("Après avoir choisi ce mode, vous devez renseignez le fichier csv a utilisé\n");
+			break;
+	}
+}
+
+
+
+void apelleMode1P(int mode, char* p1){
+	switch (mode){
+		case -1:
+			printNR();
+			break;
+			
+		case MODE_AGE_DATA:
+			mainAge_data(p1);
+			break;
+			
+			
+		case MODE_CRASH_DATA:
+			mainCrash_data(p1);
+			break;
+			
+			
+		case MODE_YEAR_DATA:
+			mainYear_data(p1);
+			break;
+		
+		default:
+			printf(GRAS_JAUNE"Trop de parametre on été donné\n"REINIT);
+			printf("seul le premier après './crashTech' à été garder\n\n");
+			apelleMode0P(mode);
+			break;
+	}
+	
+	printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
+}
 
 
 
 
 
 int numeroMode(char* nom_mode){
-	if(strcmp(nom_mode, "AGE_DATA")){
+	if(strcmp(nom_mode, "AGE_DATA") == 0){
 		return MODE_AGE_DATA;
 	}else 
-	if(strcmp(nom_mode, "CRASH_DATA")){
+	if(strcmp(nom_mode, "CRASH_DATA") == 0){
 		return MODE_CRASH_DATA;
 	}else
-	if(strcmp(nom_mode, "HELP")){
+	if(strcmp(nom_mode, "HELP") == 0){
 		return MODE_HELP;
 	}else
-	if(strcmp(nom_mode, "YEAR_DATA")){
+	if(strcmp(nom_mode, "YEAR_DATA") == 0){
 		return MODE_YEAR_DATA;
 	}
 	
@@ -28,57 +82,64 @@ int numeroMode(char* nom_mode){
 
 
 
+void printConseilLC(){
+	printf("Pour afficher la liste des commande\ntapper:./crashTech HELP\n");
+}
+
+
+void printNR(){
+	printf(GRAS_ROUGE"Commande non reconnue.\n"REINIT);
+	printConseilLC();
+}
+
+
+
+
+
 
 
 
 int main(int argc, char* argv[]){
-	//SetConsoleOutputCP(CP_UTF8); pour les test windows
-    //SetConsoleCP(CP_UTF8); pour les test windows
+
 	
+
 	
+
 	
 	int mode;
+	if(argc>1){
 	mode = numeroMode(argv[1]);
+	}
 	
 	printf("\n\n");
-	if(argc < 2){
-		printf("Commande non reconue.\n");
-		printf("Après avoir indiqué le nom du programme, veuillez indiqué le nom du mode que vous souhaiter utiliser, ainsi que le nom du csv.\n");
-		printf("Pour afficher la liste des commande\n tapper: ./crashTech help\n");
+	switch (argc){//nombre de paramètre en entrée
+	
+		case 1:// utilisation de ./crashTech
+			printf(GRAS_ROUGE"Commande incomplète.\n"REINIT);
+			printf("Après avoir indiqué le nom du programme, veuillez indiqué le nom du mode que vous souhaiter utiliser, ainsi que le nom du csv.\n");
+			printConseilLC();
+			break;
+			
+			
+			
+		case 2:// utilisation de ./crashTech parametre1
+			apelleMode0P(mode);
+			break;
+			
+			
+			
+		case 3:// utilisation de ./crashTech parametre1 parametre2
+			apelleMode1P(mode, argv[2]);
+			break;
+			
+			
+			
+		default:
+			printf(GRAS_JAUNE"Trop de parametre on été donné"REINIT"\nseul les 2 premier après './crashTech' ont été garder\n\n");
+			apelleMode1P(mode, argv[2]);
+			break;
 	}
-	else if(argc==2){
-		if(strcmp(argv[1], "year_data") == 0 || strcmp(argv[1], "age_data") == 0 || strcmp(argv[1], "crash_data") == 0){
-			printf("Vous devez ajouter le nom du csv a la comande\n");
-		}else if(strcmp(argv[1], "help") == 0){
-			printf("Liste des commande:\n");
-			printf("\t./crashTech year_data 'nom_du_csv'\n\t\t permet de lire les statistiques d'accidents pas année\n");
-			printf("\t./crashTech age_data 'nom_du_csv'\n\t\t permet de lire les statistiques par rapport à l'âge des personnes impliquées dans les accidents\n");
-			printf("\t./crashTech crash_data 'nom_du_csv'\n\t\t permet de lire les données liées à un accidents, cherché par son année et son identifiant de collision\n");
-			printf("\t./crashTech help\n\t\t permet d'afficher cette liste de commande\n");
-		}else{
-			printf("Commande non reconue, pour afficher la liste des commande\n tapper: ./crashTech help\n");
-		}
-	}
-	else if(argc==3){
-		if(strcmp(argv[1], "year_data") == 0){
-			mainYear_data(argv[2]);
-		}
-		else if(strcmp(argv[1], "age_data") == 0){
-			mainAge_data(argv[2]);
-		}
-		else if(strcmp(argv[1], "crash_data") == 0){
-			mainCrash_data(argv[2]);
-		}
-		else if(strcmp(argv[1], "help") == 0){
-			printf("Pour afficher la liste de commande, utiliser: ./crashTech help\n");
-		}else{
-			printf("Commande non reconue, pour afficher la liste des commande\n tapper: ./crashTech help\n");
-		}
-	}else{
-		printf("Trop d'argument passer en paramètre!\n Pour afficher la liste de commande, utiliser: ./crashTech help\n");
-	}
-
-
+	printf("\n");
 
 	return 0;
 }

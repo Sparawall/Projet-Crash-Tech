@@ -8,6 +8,8 @@
 #include <string.h>
 
 #include "lecteur_csv.h"
+#include "affichage.h"
+#include "securiter.h"
 
 #define ANNEE_DEBUT 2005
 #define ANNEE_FIN 2024

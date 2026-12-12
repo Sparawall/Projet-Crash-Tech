@@ -3,13 +3,6 @@
 
 
 
-int testAlloc(void* adresse, char* variable, char* fichier, char* fonction){
-	if( adresse == NULL){
-		printf("Erreur d'allocation de %s dans le fichier %s, dans la fonction %s,", variable, fichier, fonction);
-		exit(4);
-	}
-	return 1;
-}
 
 
 

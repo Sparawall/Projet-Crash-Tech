@@ -1,6 +1,9 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 
+#include <string.h>
+#include <stdio.h>
+
 #define REINIT       "\033[0m"  // Réinitialise la couleur à la valeur par défaut
 #define GRAS         "\033[1m"  // Met le texte en gras
 
@@ -22,8 +25,26 @@
 #define GRAS_CYAN    "\033[1;36m"
 #define GRAS_BLANC   "\033[1;37m"
 
-// Efface l'écran
+// Masque les affichage précédent
 #define clrscr() printf("\033[H\033[2J")
+
+
+
+
+
+
+
+
+
+void effaceLigne(int nb_ligne);
+
+void printModeActuel(char* nom);
+
+void printNBCaractere(int nb, char* c);
+
+
+
+
 
 
 #endif

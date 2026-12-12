@@ -2,8 +2,6 @@
 
 #include "../headers/year_data.h"
 
-#include "affichage.h"
-
 
 //Met toutes les cases du tableau a zero
 void initialiser_year_data(Year_data tab[], int nb_annees){
@@ -57,43 +55,37 @@ void afficher_year_data(Year_data *year_stat, int annee){
 //Menu pour consulter les annees
 void menu_year_data(Year_data tab[]){
   int annee;
-  int c;
-
+  int verif;
   while(1){
-
-    printf("\n");
-    printf(GRAS_BLANC "                             ┌─────────────────────────┐\n" REINIT);
-    printf(GRAS_CYAN  "                             ✦    📜 MENU YEAR DATA    ✦\n" REINIT);
-    printf(GRAS_BLANC "                             └─────────────────────────┘\n\n" REINIT);
   
     printf(GRAS_CYAN "\n  Entrez une année entre %d et %d ou '0' pour quitter :   👉  "REINIT, ANNEE_DEBUT, ANNEE_FIN);
-
-
+	
+	verif = scanf("%d", &annee);
+    videBuffer(); //On vide le reste de la ligne du scanf (sinon des lettres bloquent le menu)
+	
     //scanf renvoie 1 si on a tape un nombre
-    if(scanf("%d", &annee) != 1){
+    if(verif != 1){
        printf(ROUGE "  ❓ Choix invalide. Veuillez entrer un nombre entre %d et %d :  👉  " REINIT, ANNEE_DEBUT, ANNEE_FIN);
-    }
+	}
     else if(annee == 0){
-      printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
       return;
     }
     else if(annee >= ANNEE_DEBUT && annee <= ANNEE_FIN){
+	  clrscr();
+	  printModeActuel("YEAR DATA");
       afficher_year_data(&tab[annee - ANNEE_DEBUT], annee);
     }
     else{
       printf(ROUGE "  ❓ Choix invalide. Veuillez entrer un nombre entre %d et %d :  👉  " REINIT, ANNEE_DEBUT, ANNEE_FIN);
     }
-
-    //On vide le reste de la ligne (sinon des lettres bloquent le menu)
-    c = getchar();
-    while(c != '\n'){
-      c = getchar();
-    }
+	
   }
 }
 
 //Mode year_data : lit le csv puis lance le menu 
 void mainYear_data(char* nom_fichier){
+  printModeActuel("YEAR DATA");
+  
   Year_data tab[NB_ANNEES];
   initialiser_year_data(tab, NB_ANNEES);
 
@@ -101,14 +93,20 @@ void mainYear_data(char* nom_fichier){
 
   //On lit le csv ligne par ligne jusqu'a la fin
   while(csvLecteurLigne(fichier_csv) != EOF){
-    ligneAint(fichier_csv);   
-    ajouter_victime_year_data(tab,
-                              fichier_csv->cellules[YEAR],
-                              fichier_csv->cellules[COLLISION_ID],
-                              fichier_csv->cellules[SEVERITY]);
+    ligneAint(fichier_csv);  
+	if(nbIncoherenceLecture(fichier_csv) == 0){	
+		ajouter_victime_year_data(tab,
+								  fichier_csv->cellules[YEAR],
+								  fichier_csv->cellules[COLLISION_ID],
+								  fichier_csv->cellules[SEVERITY]);
+	}
+	printChargement(fichier_csv);
   }
 
   csvFerme(fichier_csv);
+  
+  
+  
 
   menu_year_data(tab);
 }
