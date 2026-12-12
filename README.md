@@ -9,8 +9,6 @@ Auteurs : Lucas POIRIER, Aïda GUEYE, Shazia ABDOULRAHIMANE
 Une fois le fichier ZIP téléchargé dans le dossier Téléchargements, ouvrir un terminal et taper :
 
 ```bash
-cd ~/Téléchargements
-unzip Projet-Crash-Tech-main.zip
 cd "Projet-Crash-Tech-main/Crash Tech"
 make
 ```
