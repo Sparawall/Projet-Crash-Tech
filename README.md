@@ -11,7 +11,7 @@ Auteurs : Lucas POIRIER, Aïda GUEYE, Shazia ABDOULRAHIMANE
 
 ## Compilation
 
-Ouvrir un terminal dans le dossier Téléchargements et taper :
+Ouvrir un terminal dans le dossier où se trouve le dossier dézippé et taper :
 
 ```bash
 cd "Projet-Crash-Tech-main/Crash Tech"
