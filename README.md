@@ -4,9 +4,14 @@ Programme en C qui affiche des statistiques sur les accidents de la route en Fra
 
 Auteurs : Lucas POIRIER, Aïda GUEYE, Shazia ABDOULRAHIMANE
 
+## Avant de commencer
+
+1. Dézipper le fichier `Projet-Crash-Tech-main.zip`  
+2. Placer le fichier CSV à utiliser dans le dossier `Projet-Crash-Tech-main/Crash Tech/donne CSV/`. Le fichier `cy_crash_tech_small2_shuffled.csv` s'y trouve déjà.
+
 ## Compilation
 
-Une fois le fichier ZIP téléchargé dans le dossier Téléchargements, ouvrir un terminal et taper :
+Ouvrir un terminal dans le dossier Téléchargements et taper :
 
 ```bash
 cd "Projet-Crash-Tech-main/Crash Tech"
