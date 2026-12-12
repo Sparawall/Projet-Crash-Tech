@@ -319,7 +319,7 @@ long long demandeCrashID(){
 	int annee, id;
 
 	do{
-		printf(GRAS_CYAN "\n  Entrez une année entre %d et %d et l'ID du crash, ou '0' pour quitter :   👉  "REINIT, ANNEE_DEBUT, ANNEE_FIN);
+		printf(GRAS_CYAN "\n  Entrez une année entre %d et %d et l'ID du crash, ou '0 0' pour quitter :   👉  "REINIT, ANNEE_DEBUT, ANNEE_FIN);
 
 		verif = scanf("%i %i", &annee, &id );
 		videBuffer();
