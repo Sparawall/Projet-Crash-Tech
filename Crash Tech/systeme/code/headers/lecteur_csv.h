@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include <stdlib.h>//pour le exit
+#include "affichage.h"
 
 
 
@@ -70,6 +71,7 @@ int ligneAint(CSV* fichier_csv);
 
 int ligneAstr(CSV* fichier_csv);
 
+int nbIncoherenceLecture(CSV* fichier_csv);
 
 void printChargement(CSV* fichier_csv);
 

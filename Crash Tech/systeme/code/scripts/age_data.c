@@ -350,14 +350,14 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
         k_types = max_types / (double)MAX_DIEZES;
     }
 
-    printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_VERT"\n  ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
 
     if (filtres.mode_stats == 2) {
-        printf(GRAS_VERT" PYRAMIDE DES ÂGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n"REINIT,
+        printf(GRAS_VERT"\tPYRAMIDE DES ÂGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n"REINIT,
                k_h, max_h, k_f, max_f, total_global);
-        printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+        printf(GRAS_VERT"\n  ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
         printf(GRAS_JAUNE"             HOMMES (%%)                 ||   AGE   ||            FEMMES (%%)             \n");
-        printf("----------------------------------------------------------------------------------------\n"REINIT);
+        printf("-------------------------------------------------------------------------------------------\n"REINIT);
     } else {
         printf(GRAS_VERT"REPARTITION PAR TYPE | k=%.2f%% (max %.1f%% = %d '#') | Total : %lld\n"REINIT,
                k_types, max_types, MAX_DIEZES, total_global);
@@ -376,7 +376,7 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
         }
     }
 
-    printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_VERT"\n  ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
 }
 
 // Lit et valide un choix entier compris entre min et max sur l'entree standard
@@ -430,13 +430,16 @@ void menu_interactif(ListeAges *liste) {
         if (filtres.filtre_genre == -1) {
             break;
         }
-
+		
+		clrscr();
+		printModeActuel("AGE DATA");
         afficher_resultats_age(liste, filtres);
     }
 }
 
 // Lance le chargement du CSV, le menu et la liberation memoire
 void mainAge_data(char *nom_fichier) {
+	printModeActuel("AGE DATA");
     CSV *fichier_csv = csvOuvreLecture(nom_fichier);
     ListeAges liste;
     initialiser_liste_ages(&liste);

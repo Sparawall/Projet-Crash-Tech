@@ -54,22 +54,6 @@ CSV* initCSV(FILE* fichier, int nb_colone){
 }
 
 
-/*
-LigneCSV initLigneCSV(FILE* fichier, int nb_cellule){
-	CSV csv;
-	csv.noms_colone = malloc(sizeof(char*) * nb_colone);
-	if(csv.noms_colone == NULL){
-		printf(ERREUR D'ALLOCATION!!);
-		exit(4);
-	}
-	csv.fichier = fichier;
-	csv.nb_colone = nb_colone;
-	
-	
-	return csv;
-}*/
-
-
 
 
 
@@ -100,7 +84,7 @@ CSV* csvOuvreLecture(char* nom){
 	
 	
 	if(fichier == NULL){
-		printf("ATTENTION! le fichier '%s' n'existe pas, avez-vous données le bon nom?\n", nom);
+		printf(GRAS_ROUGE"ATTENTION!"REINIT" le fichier '%s' n'existe pas, avez-vous données le bon nom?\n", nom);
 		exit(1);
 	}
 	CSV* fichier_csv = initCSV(fichier, NB_COLONE);
@@ -137,12 +121,7 @@ int csvFerme(CSV* fichier_csv){
 
 
 
-void effacePrint(int nb_ligne){
-	for(int i = 0; i<nb_ligne; i++){
-		printf("\033[1A");  // Retour au début de la ligne précédente
-		printf("\033[K");// Effacer la ligne
-	}
-}
+
 
 
 
@@ -151,7 +130,7 @@ void printChargement(CSV* fichier_csv){
 	int max = 20;
 	if(fichier_csv->position_fichier % (fichier_csv->taille_fichier/max) < 30){
 		int avance = (int)(((unsigned long long)(fichier_csv->position_fichier) * max /(unsigned long long)(fichier_csv->taille_fichier)));
-		effacePrint(1);
+		effaceLigne(1);
 		printf("Chargement ");
 		for(int i = 0; i< avance; i++){
 			if(i == avance-1){
@@ -167,7 +146,7 @@ void printChargement(CSV* fichier_csv){
 		for(int i = max; avance<i; i--){
 			printf("\U000026C7 ");//bonhomme de neige
 		}
-		printf("\U00002302\n");
+		printf("\U00002302\n");//maison
 	}
 }
 
@@ -236,7 +215,6 @@ int ligneAint(CSV* fichier_csv){
 
 
 
-
 int ligneAstr(CSV* fichier_csv){
 	int retour = 0;
 	if(fichier_csv == NULL){
@@ -279,59 +257,43 @@ int ligneAstr(CSV* fichier_csv){
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-int main(){
-//exemple d'utilisation du fichier:
-
-	//pour ouvrir le fichier
-	CSV* fichier = csvOuvreLecture("../../../donne CSV/cy_crash_tech_small2_shuffled.csv");
-	
-	
-	
-	//on peut directement retrouver le nombre de colone et le noms de celle-ci
-	for(int i = 0; i<fichier->nb_colone; i++){
-		printf("%12s			%i\n", fichier->noms_colone[i], fichier->cellules[i]);
+int nbIncoherenceLecture(CSV* fichier_csv){
+	int erreur = 0;
+	if(fichier_csv->cellules[0] < ANNEE_DEBUT || ANNEE_FIN < fichier_csv->cellules[0]){
+		erreur++;
+	}
+	if(fichier_csv->cellules[1] < 0 || 99999999 < fichier_csv->cellules[1]){
+		erreur++;
+	}
+	if(fichier_csv->cellules[2] < 0){
+		erreur++;
+	}
+	if(fichier_csv->cellules[3] < 0){
+		erreur++;
+	}
+	if(fichier_csv->cellules[4] < 1 || 3 < fichier_csv->cellules[4]){
+		erreur++;
+	}
+	if(fichier_csv->cellules[5] < 1 || 4 < fichier_csv->cellules[5]){
+		erreur++;
+	}
+	if(fichier_csv->cellules[7] < 1800 || ANNEE_FIN < fichier_csv->cellules[7]){
+		erreur++;
+	}else
+	if(fichier_csv->cellules[8] < -1){
+		erreur++;
 	}
 	
-	
-	
-	//lorsque toute les ligne seront lu csvLecteurLigne() retournera EOF
-	while(csvLecteurLigne(fichier) != EOF){
-		printf(" \n");
-		ligneAint(fichier);//permet d'enregistrer la ligne lu dans un tableau de int
-		for(int i = 0; i<fichier->nb_colone; i++){
-			printf("%12s			%i\n", fichier->noms_colone[i], fichier->cellules[i]);//fichier->cellules est le tableau qui permet d'acceder a ces valeur
-		}
-	}
-	
-	//pour fermer le fichier une fois qu'on en a plus besoins
-    csvFerme(fichier);
-	
-	
-	
-	
-	return 0;
+	return erreur;
 }
-*/
+
+
+
+
+
+
+
+
+
+
+

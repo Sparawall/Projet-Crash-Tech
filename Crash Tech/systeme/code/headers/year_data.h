@@ -8,6 +8,8 @@
 #include <string.h>
 
 #include "lecteur_csv.h"
+#include "affichage.h"
+#include "securiter.h"
 
 #define ANNEE_DEBUT 2005
 #define ANNEE_FIN 2024
@@ -17,6 +19,7 @@
 typedef struct {
   int nb_accident;
   int nb_severite[4];     //indemnes, tues, blesses graves, blesses legers
+  char dernier_id[20];    //numero du dernier accident compte
 } Year_data;
 
 void initialiser_year_data(Year_data tab[], int nb_annees);
