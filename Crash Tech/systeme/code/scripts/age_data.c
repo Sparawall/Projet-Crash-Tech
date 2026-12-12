@@ -350,18 +350,18 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
         k_types = max_types / (double)MAX_DIEZES;
     }
 
-    printf(GRAS_JAUNE"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
 
     if (filtres.mode_stats == 2) {
-        printf(GRAS_JAUNE" PYRAMIDE DES ÂGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n"REINIT,
+        printf(GRAS_VERT" PYRAMIDE DES ÂGES | k_H=%.2f%% (max %.1f%%) | k_F=%.2f%% (max %.1f%%) | Total:%lld\n"REINIT,
                k_h, max_h, k_f, max_f, total_global);
-        printf(GRAS_JAUNE"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n");
+        printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n");
         printf("             HOMMES (%%)                 ||   AGE   ||            FEMMES (%%)             \n");
         printf("----------------------------------------------------------------------------------------\n"REINIT);
     } else {
-        printf(GRAS_JAUNE"REPARTITION PAR TYPE | k=%.2f%% (max %.1f%% = %d '#') | Total : %lld\n",
+        printf(GRAS_VERT"REPARTITION PAR TYPE | k=%.2f%% (max %.1f%% = %d '#') | Total : %lld\n"REINIT,
                k_types, max_types, MAX_DIEZES, total_global);
-        printf("\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+        printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
     }
 
     for (int age = 0; age < AGE_MAX; age++) {
@@ -376,7 +376,7 @@ void afficher_resultats_age(const ListeAges *liste, FiltresAge filtres) {
         }
     }
 
-    printf(GRAS_JAUNE"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
+    printf(GRAS_VERT"\n ✦ ─────────────────────────────────────────────────────────────────────────────────── ✦\n\n"REINIT);
 }
 
 // Lit et valide un choix entier compris entre min et max sur l'entree standard
