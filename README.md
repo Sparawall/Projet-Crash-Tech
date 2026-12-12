@@ -18,15 +18,27 @@ make
 ## Lancement
 
 ```bash
-./crashTech year_data  cy_crash_tech_small2_shuffled.csv
-./crashTech age_data   cy_crash_tech_small2_shuffled.csv
-./crashTech crash_data cy_crash_tech_small2_shuffled.csv
+./crashTech YEAR_DATA  cy_crash_tech_small2_shuffled.csv
+./crashTech AGE_DATA   cy_crash_tech_small2_shuffled.csv
+./crashTech CRASH_DATA cy_crash_tech_small2_shuffled.csv
 ```
 
 Le fichier CSV doit être dans le dossier `donne CSV`.
 
 ## Utilisation
 
-- **year_data** : taper une année (2005 à 2024). `0` pour quitter.
-- **age_data** : affiche la pyramide des âges. `1` pour filtrer, `0` pour quitter.
-- **crash_data** : taper l'année et le numéro de l'accident (ex. `2005 1`). `0 0` pour quitter.
+**YEAR_DATA**
+- Entrer une année entre 2005 et 2024 (ex. `2017`) pour afficher ses statistiques.
+- Entrer `0` pour quitter.
+
+**AGE_DATA**
+- La pyramide des âges s'affiche au lancement.
+- Entrer `1` pour changer l'affichage, puis répondre aux trois questions :
+  - Mode : `1` = par type d'usager, `2` = pyramide hommes/femmes
+  - Type : `0` = tous, `1` = conducteur, `2` = passager, `3` = piéton
+  - Genre : `0` = tous, `1` = homme, `2` = femme
+- Entrer `0` pour quitter.
+
+**CRASH_DATA**
+- Entrer l'année et l'identifiant de l'accident, séparés par un espace (ex. `2005 1`).
+- Entrer `0 0` pour quitter.
