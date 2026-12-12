@@ -36,16 +36,19 @@ void apelleMode1P(int mode, char* p1){
 			
 		case MODE_AGE_DATA:
 			mainAge_data(p1);
+			printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
 			break;
 			
 			
 		case MODE_CRASH_DATA:
 			mainCrash_data(p1);
+			printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
 			break;
 			
 			
 		case MODE_YEAR_DATA:
 			mainYear_data(p1);
+			printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
 			break;
 		
 		default:
@@ -55,7 +58,7 @@ void apelleMode1P(int mode, char* p1){
 			break;
 	}
 	
-	printf(GRAS_JAUNE "\n\n  Au revoir ! 🚪\n\n" REINIT);
+	
 }
 
 
