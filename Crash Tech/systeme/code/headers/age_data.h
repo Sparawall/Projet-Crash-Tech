@@ -6,7 +6,8 @@
 #include <stdlib.h>
 
 #include "lecteur_csv.h"
-
+#include "affichage.h"
+#include "securiter.h"
 
 #define AGE_MAX 150
 #define MAX_DIEZES 20
